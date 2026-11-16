@@ -8046,12 +8046,41 @@
       },
       "significance": "medium",
       "confidence": 0.75
+    },
+    {
+      "link": "http://robotlearningbook.com/",
+      "title": "Robot Learning",
+      "description": "Robot Learning",
+      "content": "Robot Learning",
+      "timestamp": "2026-11-16T07:05:53.080Z",
+      "author": {
+        "name": "auto-enrich",
+        "handle": "@auto-enrich",
+        "avatar": "https://via.placeholder.com/50",
+        "affiliation": ""
+      },
+      "facets": {
+        "resourceType": "article",
+        "resourceSubtype": [],
+        "researchAreas": [
+          "robot-learning",
+          "sim-to-real"
+        ],
+        "topics": [
+          "sim-to-real",
+          "imitation-learning",
+          "llm"
+        ],
+        "sourcePlatform": "other"
+      },
+      "significance": "medium",
+      "confidence": 0.75
     }
   ],
   "facetIndex": {
     "resourceType": {
       "repository": 85,
-      "article": 79,
+      "article": 80,
       "company": 33,
       "paper": 30,
       "thread": 21,
@@ -8067,21 +8096,21 @@
       "manipulation": 74,
       "generative-ai": 73,
       "embodied-ai": 50,
-      "robot-learning": 43,
+      "robot-learning": 44,
       "perception": 41,
       "control": 34,
       "locomotion": 31,
       "nlp": 30,
       "robotics-infrastructure": 29,
       "planning": 22,
-      "sim-to-real": 17,
+      "sim-to-real": 18,
       "navigation": 11,
       "vision-language-action": 5,
       "multi-agent": 4,
       "world-models": 2
     },
     "topics": {
-      "llm": 101,
+      "llm": 102,
       "foundation-models": 75,
       "dexterous-manipulation": 52,
       "humanoids": 40,
@@ -8089,15 +8118,15 @@
       "transformer": 29,
       "motion-planning": 23,
       "legged-locomotion": 22,
-      "imitation-learning": 18,
+      "imitation-learning": 19,
       "impedance-control": 18,
       "computer-vision": 16,
       "teleoperation": 16,
       "grasping": 15,
+      "sim-to-real": 14,
       "quadrupeds": 13,
       "multimodal": 13,
       "mujoco": 13,
-      "sim-to-real": 13,
       "trajectory-optimization": 11,
       "3d-vision": 11,
       "diffusion-policy": 9,
@@ -8126,7 +8155,7 @@
       "force-control": 1
     },
     "sourcePlatform": {
-      "other": 101,
+      "other": 102,
       "github": 85,
       "personal-blog": 36,
       "x-twitter": 21,
