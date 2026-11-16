@@ -8075,11 +8075,46 @@
       },
       "significance": "medium",
       "confidence": 0.75
+    },
+    {
+      "link": "https://github.com/embodied-ai-nexus/Eden",
+      "title": "GitHub - embodied-ai-nexus/Eden: Home for Embodied &amp; Physical AI R&amp;D",
+      "description": "GitHub - embodied-ai-nexus/Eden: Home for Embodied &amp; Physical AI R&amp;D",
+      "content": "GitHub - embodied-ai-nexus/Eden: Home for Embodied &amp; Physical AI R&amp;D",
+      "timestamp": "2026-11-16T07:30:24.325Z",
+      "author": {
+        "name": "auto-enrich",
+        "handle": "@auto-enrich",
+        "avatar": "https://via.placeholder.com/50",
+        "affiliation": ""
+      },
+      "facets": {
+        "resourceType": "repository",
+        "resourceSubtype": [],
+        "researchAreas": [
+          "manipulation",
+          "locomotion",
+          "sim-to-real"
+        ],
+        "topics": [
+          "sim-to-real",
+          "dexterous-manipulation",
+          "humanoids",
+          "quadrupeds",
+          "grasping",
+          "mujoco",
+          "llm",
+          "legged-locomotion"
+        ],
+        "sourcePlatform": "github"
+      },
+      "significance": "high",
+      "confidence": 0.88
     }
   ],
   "facetIndex": {
     "resourceType": {
-      "repository": 85,
+      "repository": 86,
       "article": 80,
       "company": 33,
       "paper": 30,
@@ -8093,40 +8128,40 @@
       "demo": 2
     },
     "researchAreas": {
-      "manipulation": 74,
+      "manipulation": 75,
       "generative-ai": 73,
       "embodied-ai": 50,
       "robot-learning": 44,
       "perception": 41,
       "control": 34,
-      "locomotion": 31,
+      "locomotion": 32,
       "nlp": 30,
       "robotics-infrastructure": 29,
       "planning": 22,
-      "sim-to-real": 18,
+      "sim-to-real": 19,
       "navigation": 11,
       "vision-language-action": 5,
       "multi-agent": 4,
       "world-models": 2
     },
     "topics": {
-      "llm": 102,
+      "llm": 103,
       "foundation-models": 75,
-      "dexterous-manipulation": 52,
-      "humanoids": 40,
+      "dexterous-manipulation": 53,
+      "humanoids": 41,
       "reinforcement-learning": 31,
       "transformer": 29,
       "motion-planning": 23,
-      "legged-locomotion": 22,
+      "legged-locomotion": 23,
       "imitation-learning": 19,
       "impedance-control": 18,
       "computer-vision": 16,
       "teleoperation": 16,
-      "grasping": 15,
-      "sim-to-real": 14,
-      "quadrupeds": 13,
+      "grasping": 16,
+      "sim-to-real": 15,
+      "quadrupeds": 14,
+      "mujoco": 14,
       "multimodal": 13,
-      "mujoco": 13,
       "trajectory-optimization": 11,
       "3d-vision": 11,
       "diffusion-policy": 9,
@@ -8156,7 +8191,7 @@
     },
     "sourcePlatform": {
       "other": 102,
-      "github": 85,
+      "github": 86,
       "personal-blog": 36,
       "x-twitter": 21,
       "company-site": 18,
