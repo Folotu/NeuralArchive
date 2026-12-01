@@ -5671,5 +5671,37 @@
         "quality": "high"
       }
     }
+  },
+  {
+    "content": "Join Robodienst",
+    "links": [
+      "https://robodienst.com/join"
+    ],
+    "timestamp": "2026-12-01T09:04:39.212Z",
+    "author": "auto-enrich",
+    "enriched": {
+      "url": "https://robodienst.com/join",
+      "title": "Join Robodienst",
+      "description": "The Robodienst community from anywhere, the official disassembly videos, and a workshop code for a hands-on workshop in the Netherlands each year.",
+      "author": "",
+      "about": {
+        "summary": "The Robodienst community from anywhere, the official disassembly videos, and a workshop code for a hands-on workshop in the Netherlands each year.",
+        "key_concepts": [
+          "humanoid"
+        ],
+        "research_areas": [
+          "manipulation"
+        ],
+        "technical_approaches": [
+          "robotics"
+        ],
+        "significance": "exploratory"
+      },
+      "metadata": {
+        "enriched_at": "2026-12-01T09:04:39.212Z",
+        "enrichment_version": "1.0",
+        "quality": "basic"
+      }
+    }
   }
 ]

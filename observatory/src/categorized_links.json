@@ -8110,12 +8110,38 @@
       },
       "significance": "high",
       "confidence": 0.88
+    },
+    {
+      "link": "https://robodienst.com/join",
+      "title": "Join Robodienst",
+      "description": "Join Robodienst",
+      "content": "Join Robodienst",
+      "timestamp": "2026-12-01T09:04:39.212Z",
+      "author": {
+        "name": "auto-enrich",
+        "handle": "@auto-enrich",
+        "avatar": "https://via.placeholder.com/50",
+        "affiliation": ""
+      },
+      "facets": {
+        "resourceType": "article",
+        "resourceSubtype": [],
+        "researchAreas": [
+          "manipulation"
+        ],
+        "topics": [
+          "humanoids"
+        ],
+        "sourcePlatform": "other"
+      },
+      "significance": "exploratory",
+      "confidence": 0.7
     }
   ],
   "facetIndex": {
     "resourceType": {
       "repository": 86,
-      "article": 80,
+      "article": 81,
       "company": 33,
       "paper": 30,
       "thread": 21,
@@ -8128,7 +8154,7 @@
       "demo": 2
     },
     "researchAreas": {
-      "manipulation": 75,
+      "manipulation": 76,
       "generative-ai": 73,
       "embodied-ai": 50,
       "robot-learning": 44,
@@ -8148,7 +8174,7 @@
       "llm": 103,
       "foundation-models": 75,
       "dexterous-manipulation": 53,
-      "humanoids": 41,
+      "humanoids": 42,
       "reinforcement-learning": 31,
       "transformer": 29,
       "motion-planning": 23,
@@ -8190,7 +8216,7 @@
       "force-control": 1
     },
     "sourcePlatform": {
-      "other": 102,
+      "other": 103,
       "github": 86,
       "personal-blog": 36,
       "x-twitter": 21,
