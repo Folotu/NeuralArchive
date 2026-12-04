@@ -12,7 +12,7 @@ const Timeline = ({ links }) => {
       if (!link.timestamp) return;
       try {
         const date = parseISO(link.timestamp);
-        const monthKey = format(date, 'MMMM yyyy');
+        const monthKey = format(date, 'yyyy-MM');
         if (!groups[monthKey]) {
           groups[monthKey] = [];
         }
@@ -25,7 +25,7 @@ const Timeline = ({ links }) => {
     // Sort links within each month (newest first)
     Object.keys(groups).forEach(monthKey => {
       groups[monthKey].sort((a, b) => {
-        return new Date(b.timestamp) - new Date(a.timestamp);
+        return parseISO(b.timestamp) - parseISO(a.timestamp);
       });
     });
 
@@ -33,7 +33,8 @@ const Timeline = ({ links }) => {
   }, [links]);
 
   const sortedMonths = Object.keys(groupedLinks).sort((a, b) => {
-    return new Date(b) - new Date(a); // Most recent first
+    // ISO year-month keys sort chronologically without browser-specific date parsing.
+    return b.localeCompare(a); // Most recent first
   });
 
   const containerVariants = {
@@ -88,7 +89,7 @@ const Timeline = ({ links }) => {
             <div className={styles.monthLine} />
             <div className={styles.monthLabel}>
               <span className={styles.monthIcon}>📅</span>
-              {month}
+              {format(parseISO(`${month}-01`), 'MMMM yyyy')}
               <span className={styles.monthCount}>
                 {groupedLinks[month].length} {groupedLinks[month].length === 1 ? 'item' : 'items'}
               </span>
