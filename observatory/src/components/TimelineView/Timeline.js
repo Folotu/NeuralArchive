@@ -4,7 +4,7 @@ import { format, parseISO } from 'date-fns';
 import LinkCard from '../LinkCard/LinkCard';
 import styles from './Timeline.module.css';
 
-const Timeline = ({ links }) => {
+const Timeline = ({ links, onExploreRelated }) => {
   // Group links by month and sort within each group
   const groupedLinks = React.useMemo(() => {
     const groups = {};
@@ -103,7 +103,7 @@ const Timeline = ({ links }) => {
                 key={link.id}
                 variants={itemVariants}
               >
-                <LinkCard link={link} variant="timeline" />
+                <LinkCard link={link} variant="timeline" onGraphView={onExploreRelated} />
               </motion.div>
             ))}
           </div>

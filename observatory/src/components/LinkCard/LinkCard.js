@@ -4,6 +4,7 @@ import { formatDistanceToNow } from 'date-fns';
 import MetadataTags from './MetadataTags';
 import ProjectMetrics from './ProjectMetrics';
 import styles from './LinkCard.module.css';
+import { getDisplayTitle, textWithoutUrls } from '../../utils/linkPresentation';
 
 const LinkCard = ({
   link,
@@ -142,7 +143,7 @@ const LinkCard = ({
           {/* Header */}
           <div className={styles.header}>
             <h3 className={styles.title}>
-              {title || url}
+              {link.displayTitle || getDisplayTitle(link)}
             </h3>
             {timeAgo && (
               <time className={styles.timestamp} dateTime={timestamp}>
@@ -152,9 +153,9 @@ const LinkCard = ({
           </div>
 
           {/* Description */}
-          {description && !isCompact && (
+          {textWithoutUrls(description) && (
             <p className={styles.description}>
-              {description}
+              {textWithoutUrls(description)}
             </p>
           )}
 
@@ -184,53 +185,26 @@ const LinkCard = ({
           {/* Compact View Metadata */}
           {isCompact && (
             <div className={styles.compactMeta}>
-              {author && (
+              {author && author.handle !== '@unknown' && (
                 <span className={styles.compactAuthor}>
                   {author.handle}
                 </span>
               )}
-              {topics && topics.length > 0 && (
-                <span className={styles.compactTopics}>
-                  {topics.slice(0, 2).join(', ')}
-                </span>
-              )}
+              <span>{(() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } })()}</span>
             </div>
           )}
         </div>
 
-        {/* Quick Actions Overlay */}
-        {!isCompact && (
-          <motion.div
-            className={styles.quickActions}
-            initial={{ opacity: 0 }}
-            whileHover={{ opacity: 1 }}
-          >
-            <button
-              className={styles.actionButton}
-              onClick={(e) => {
-                e.preventDefault();
-                if (onGraphView) onGraphView(link);
-              }}
-            >
-              <span className={styles.actionIcon}>🕸️</span>
-              <span>View in Graph</span>
-            </button>
-            <button
-              className={styles.actionButton}
-              onClick={(e) => {
-                e.preventDefault();
-                // Handle related links
-              }}
-            >
-              <span className={styles.actionIcon}>🔗</span>
-              <span>Related</span>
-            </button>
-          </motion.div>
-        )}
-
         {/* Neural Pulse Effect */}
         <div className={styles.neuralPulse} />
       </a>
+      {onGraphView && <button className={styles.exploreButton} onClick={() => onGraphView(link)}>Explore related →</button>}
+      {isCompact && <details className={styles.details}>
+        <summary>Details</summary>
+        {topics?.length > 0 && <p>{topics.join(', ').replace(/-/g, ' ')}</p>}
+        {technologies?.length > 0 && <p>{technologies.join(', ').replace(/-/g, ' ')}</p>}
+        {content && <p>{content}</p>}
+      </details>}
     </motion.article>
   );
 };

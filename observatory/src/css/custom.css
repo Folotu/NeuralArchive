@@ -182,8 +182,7 @@ body,
 }
 
 /* Hide navbar for research page */
-body[class*='research'] .navbar,
-.navbar__inner {
+body[class*='research'] .navbar {
   display: none !important;
 }
 
@@ -288,4 +287,11 @@ body::before {
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
+}
+
+/* Browse retains its charcoal surface instead of the global pure-black override. */
+body.links-page,
+body.links-page #__docusaurus,
+body.links-page .main-wrapper {
+  background-color: #181a1b !important;
 }

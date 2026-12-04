@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import LinkPreview from '../components/LinkPreview';
 import categorizedLinksData from '../categorized_links.json';
 import styles from './links.module.css';
+import { filterLinks } from '../utils/linkPresentation';
 
 const allLinksRaw = categorizedLinksData.links || [];
 const facetIndex = categorizedLinksData.facetIndex || {};
@@ -11,7 +12,7 @@ const facetIndex = categorizedLinksData.facetIndex || {};
 const FACET_GROUPS = [
   { key: 'resourceType', label: 'Type', multi: false },
   { key: 'researchAreas', label: 'Research Areas', multi: true },
-  { key: 'topics', label: 'Topics', multi: true, limit: 15 },
+  { key: 'topics', label: 'Topics', multi: true },
   { key: 'sourcePlatform', label: 'Platform', multi: false },
 ];
 
@@ -24,7 +25,7 @@ export default function Links() {
   const [searchQuery, setSearchQuery] = React.useState('');
   const [showPendingPanel, setShowPendingPanel] = React.useState(false);
   const [activeFilters, setActiveFilters] = React.useState({});
-  const [collapsedGroups, setCollapsedGroups] = React.useState({});
+  const [collapsedGroups, setCollapsedGroups] = React.useState({ resourceType: true, researchAreas: true, topics: true, sourcePlatform: true });
   const [deletedLinks, setDeletedLinks] = React.useState(() => {
     try {
       const stored = localStorage.getItem('deletedLinks');
@@ -33,7 +34,6 @@ export default function Links() {
       return new Set();
     }
   });
-  const mainContentRef = React.useRef(null);
 
   // Force dark mode
   React.useEffect(() => {
@@ -70,62 +70,25 @@ export default function Links() {
     [deletedLinks]
   );
 
-  // Check if a link matches a facet filter value
-  const linkMatchesFacet = React.useCallback((link, facetKey, values) => {
-    if (!values || values.length === 0) return true;
-    const facetVal = link.facets[facetKey];
-    if (Array.isArray(facetVal)) {
-      // Multi-label: OR — link matches if any of its labels are in the filter
-      return values.some(v => facetVal.includes(v));
-    }
-    // Single-label
-    return values.includes(facetVal);
-  }, []);
+  const filteredLinks = React.useMemo(() =>
+    filterLinks(allLinks, searchQuery, activeFilters).slice().sort((a, b) =>
+      (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0)),
+    [allLinks, searchQuery, activeFilters]);
 
-  // Filtered links: AND across facet groups, OR within
-  const filteredLinks = React.useMemo(() => {
-    let results = allLinks;
-
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      results = results.filter(item =>
-        item.link.toLowerCase().includes(q) ||
-        (item.title || '').toLowerCase().includes(q) ||
-        (item.content || '').toLowerCase().includes(q) ||
-        (item.facets.topics || []).some(t => t.includes(q)) ||
-        (item.facets.researchAreas || []).some(a => a.includes(q)) ||
-        (item.facets.resourceType || '').includes(q)
-      );
-    }
-
-    // Apply facet filters (AND across groups)
-    for (const [facetKey, values] of Object.entries(activeFilters)) {
-      if (values && values.length > 0) {
-        results = results.filter(item => linkMatchesFacet(item, facetKey, values));
-      }
-    }
-
-    return results;
-  }, [searchQuery, allLinks, activeFilters, linkMatchesFacet]);
-
-  // Dynamic facet counts based on current filtered set
+  // Exclude a facet's own selection when counting its available alternatives.
   const dynamicCounts = React.useMemo(() => {
     const counts = {};
     for (const group of FACET_GROUPS) {
       counts[group.key] = {};
-      for (const item of filteredLinks) {
-        const val = item.facets[group.key];
-        if (Array.isArray(val)) {
-          for (const v of val) {
-            counts[group.key][v] = (counts[group.key][v] || 0) + 1;
-          }
-        } else if (val) {
-          counts[group.key][val] = (counts[group.key][val] || 0) + 1;
+      for (const item of filterLinks(allLinks, searchQuery, activeFilters, group.key)) {
+        const val = item.facets?.[group.key];
+        for (const value of (Array.isArray(val) ? val : val ? [val] : [])) {
+          counts[group.key][value] = (counts[group.key][value] || 0) + 1;
         }
       }
     }
     return counts;
-  }, [filteredLinks]);
+  }, [allLinks, searchQuery, activeFilters]);
 
   // Has any filter active?
   const hasFilters = Object.values(activeFilters).some(v => v && v.length > 0);
@@ -145,7 +108,6 @@ export default function Links() {
         return { ...prev, [facetKey]: next };
       }
     });
-    setSearchQuery('');
   };
 
   const clearAllFilters = () => {
@@ -157,142 +119,62 @@ export default function Links() {
     setCollapsedGroups(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const scrollToTop = () => {
-    if (mainContentRef.current) {
-      mainContentRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const handleSearch = (event) => {
-    setSearchQuery(event.target.value);
-    scrollToTop();
-  };
-
-  // Build title from active filters
-  const pageTitle = React.useMemo(() => {
-    if (searchQuery) return `Search Results for "${searchQuery}"`;
-    const parts = [];
-    for (const [key, values] of Object.entries(activeFilters)) {
-      if (values && values.length > 0) {
-        parts.push(values.map(formatLabel).join(' / '));
-      }
-    }
-    return parts.length > 0 ? parts.join(' + ') : null;
-  }, [searchQuery, activeFilters]);
-
   return (
     <Layout title="Research Links" description="Faceted Research Links">
-      <div className={styles.searchContainer}>
-        <input
-          type="text"
-          placeholder="Search links, topics, areas..."
-          value={searchQuery}
-          onChange={handleSearch}
-          className={styles.searchInput}
-        />
-      </div>
-      <div className={styles.container}>
-        <div className={styles.sidebar}>
-          <div className={styles.sidebarHeader}>
-            <h2 className={styles.sidebarTitle}>Filters</h2>
-            {hasFilters && (
-              <button className={styles.clearFilters} onClick={clearAllFilters}>
-                Clear all
-              </button>
-            )}
-          </div>
-
-          {FACET_GROUPS.map(group => {
-            const counts = facetIndex[group.key] || {};
-            const entries = Object.entries(counts);
-            const limited = group.limit ? entries.slice(0, group.limit) : entries;
-            const isCollapsed = collapsedGroups[group.key];
-            const selected = activeFilters[group.key] || [];
-
-            return (
-              <div key={group.key} className={styles.facetGroup}>
-                <button
-                  className={styles.facetGroupHeader}
-                  onClick={() => toggleGroup(group.key)}
-                >
-                  <span>{group.label}</span>
-                  <span className={styles.chevron}>{isCollapsed ? '+' : '-'}</span>
-                </button>
-                {!isCollapsed && (
-                  <ul className={styles.facetList}>
-                    {limited.map(([value, count]) => {
-                      const isActive = selected.includes(value);
-                      const dynCount = dynamicCounts[group.key]?.[value] || 0;
-                      return (
-                        <li
-                          key={value}
-                          className={`${styles.facetItem} ${isActive ? styles.facetActive : ''}`}
-                          onClick={() => toggleFacetValue(group.key, value, group.multi)}
-                        >
-                          <span className={styles.facetLabel}>{formatLabel(value)}</span>
-                          <span className={styles.facetCount}>
-                            {hasFilters ? dynCount : count}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
+      <div className={styles.browseHeader}>
+        <p className={styles.eyebrow}>YOUR RESEARCH LIBRARY</p>
+        <h1>Browse links</h1>
+        <label htmlFor="link-search" className={styles.searchLabel}>Find something worth revisiting</label>
+        <input id="link-search" type="search" placeholder="Search titles, topics, or sources…"
+          value={searchQuery} onChange={event => setSearchQuery(event.target.value)} className={styles.searchInput} />
+        <div className={styles.quickFilters} aria-label="Quick type filters">
+          {[['paper', 'Papers'], ['repository', 'Repositories'], ['article', 'Articles'], ['video', 'Videos']].map(([value, label]) => (
+            <button key={value} aria-pressed={(activeFilters.resourceType || []).includes(value)}
+              className={styles.quickChip} onClick={() => toggleFacetValue('resourceType', value, false)}>{label}</button>
+          ))}
         </div>
-
-        <main ref={mainContentRef} className={styles.main}>
-          {(searchQuery || hasFilters) ? (
-            <>
-              <div className={styles.resultsHeader}>
-                <h1 className={styles.categoryTitle}>
-                  {pageTitle || 'All Links'}
-                </h1>
-                <span className={styles.resultCount}>{filteredLinks.length} links</span>
-              </div>
-              <div className={styles.linkGrid}>
-                {filteredLinks.map((item, index) => (
-                  <div key={`${item.link}-${index}`} className={styles.linkCard}>
-                    <LinkPreview
-                      link={item.link}
-                      content={item.content}
-                      timestamp={item.timestamp}
-                      onDelete={handleDeleteLink}
-                    />
-                    {item.facets.topics && item.facets.topics.length > 0 && (
-                      <div className={styles.topicChips}>
-                        <span className={styles.typeChip}>
-                          {formatLabel(item.facets.resourceType)}
-                        </span>
-                        {item.facets.topics.slice(0, 4).map(topic => (
-                          <span
-                            key={topic}
-                            className={styles.topicChip}
-                            onClick={() => toggleFacetValue('topics', topic, true)}
-                          >
-                            {formatLabel(topic)}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-              {filteredLinks.length === 0 && (
-                <p className={styles.noResults}>No links found</p>
-              )}
-            </>
-          ) : (
-            <div className={styles.welcome}>
-              <h1>Welcome to Neural Observatory</h1>
-              <p>Search above or select filters from the sidebar to explore {allLinks.length} research links</p>
+        <div className={styles.filterRow}>
+          {FACET_GROUPS.map(group => (
+            <div key={group.key} className={styles.filterDropdown}>
+              <button className={styles.filterToggle} aria-expanded={!collapsedGroups[group.key]}
+                aria-controls={`filter-${group.key}`} onClick={() => toggleGroup(group.key)}>
+                {group.label} {(activeFilters[group.key] || []).length > 0 && `(${activeFilters[group.key].length})`} {collapsedGroups[group.key] ? '+' : '−'}
+              </button>
+              {!collapsedGroups[group.key] && <div id={`filter-${group.key}`} className={styles.filterOptions}>
+                {Object.keys(facetIndex[group.key] || {}).map(value => {
+                  const selected = (activeFilters[group.key] || []).includes(value);
+                  const count = dynamicCounts[group.key]?.[value] || 0;
+                  return <button key={value} className={styles.facetOption} aria-pressed={selected}
+                    disabled={!count && !selected} onClick={() => toggleFacetValue(group.key, value, group.multi)}>
+                    <span>{formatLabel(value)}</span><span>{count}</span>
+                  </button>;
+                })}
+              </div>}
             </div>
-          )}
-        </main>
+          ))}
+        </div>
+        {(searchQuery || hasFilters) && <div className={styles.activeFilters} aria-label="Active filters">
+          {searchQuery && <button onClick={() => setSearchQuery('')} aria-label="Remove search">“{searchQuery}” ×</button>}
+          {Object.entries(activeFilters).flatMap(([key, values]) => values.map(value =>
+            <button key={`${key}-${value}`} aria-label={`Remove ${formatLabel(value)} filter`}
+              onClick={() => setActiveFilters(prev => ({ ...prev, [key]: prev[key].filter(v => v !== value) }))}>
+              {formatLabel(value)} ×
+            </button>))}
+          <button className={styles.clearFilters} onClick={clearAllFilters}>Clear all</button>
+        </div>}
       </div>
+      <main className={styles.browseMain}>
+        <div className={styles.resultsHeader}>
+          <h2 className={styles.categoryTitle}>{searchQuery || hasFilters ? 'Matching links' : 'Recently saved'}</h2>
+          <span className={styles.resultCount} role="status">{filteredLinks.length} {filteredLinks.length === 1 ? 'link' : 'links'}</span>
+        </div>
+        <div className={styles.linkGrid}>
+          {filteredLinks.map((item, index) => <LinkPreview key={`${item.link}-${index}`} item={item} onDelete={handleDeleteLink} />)}
+        </div>
+        {!filteredLinks.length && <div className={styles.noResults}>
+          <p>No links match this search.</p><button className={styles.filterToggle} onClick={clearAllFilters}>Clear all filters and search</button>
+        </div>}
+      </main>
 
       {deletedLinks.size > 0 && (
         <div className={styles.pendingDeletions}>

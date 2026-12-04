@@ -159,3 +159,23 @@
     max-width: 200px;
   }
 }
+
+.previewCard { margin: 0; }
+.title { white-space: normal; overflow-wrap: anywhere; color: #0066FF; }
+.previewLink { padding: 20px 20px 8px; }
+.details { padding: 8px 20px 16px; color: #b5b5be; font-size: .85rem; }
+.details summary { cursor: pointer; padding: 6px 0; width: fit-content; }
+.fullText { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; }
+.removeButton { border: 1px solid #754342; border-radius: 6px; background: transparent; color: #ff9690; padding: 8px 12px; cursor: pointer; }
+
+/* Keep the original preview images without crowding mobile cards. */
+@media (max-width: 768px) {
+  .previewLink { flex-direction: row; align-items: flex-start; }
+  .imageContainer { flex: 0 0 64px; margin: 0 12px 0 0; }
+  .imageContainer img { width: 64px; height: 64px; }
+}
+
+.faviconContainer img { object-fit: contain; padding: 24px; background: #181a1b; }
+@media (max-width: 768px) {
+  .faviconContainer img { padding: 12px; }
+}

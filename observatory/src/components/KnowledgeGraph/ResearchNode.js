@@ -1,6 +1,7 @@
 import React from 'react';
 import { Handle, Position } from 'reactflow';
 import styles from './ResearchNode.module.css';
+import { getDisplayTitle } from '../../utils/linkPresentation';
 
 function ResearchNode({ data, selected }) {
   const {
@@ -32,7 +33,7 @@ function ResearchNode({ data, selected }) {
         {bridgeScore > 0.3 && <span className={styles.bridgeBadge}>bridge</span>}
       </div>
 
-      <div className={styles.title} title={title}>{title}</div>
+      <div className={styles.title} title={data.displayTitle || getDisplayTitle(data)}>{data.displayTitle || getDisplayTitle(data)}</div>
 
       {topics && topics.length > 0 && (
         <div className={styles.topics}>

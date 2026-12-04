@@ -8,6 +8,7 @@ import Clusters from '../components/ClusterView/Clusters';
 import categorizedLinksData from '../categorized_links.json';
 import researchGraphData from '../research-graph.json';
 import styles from './research.module.css';
+import { getDisplayTitle, getRelatedGraph } from '../utils/linkPresentation';
 
 // Flatten data into array format (supports both old and new JSON shapes)
 const rawLinks = Array.isArray(categorizedLinksData.links)
@@ -24,6 +25,7 @@ const categorizedLinks = rawLinks.map((link, index) => {
     id: String(index + 1),
     url: link.link || link.url,
     title: link.title,
+    displayTitle: getDisplayTitle(link),
     description: link.description || link.content,
     author: link.author,
     topics: topics,
@@ -70,6 +72,27 @@ const mockClusters = generateClusters(categorizedLinks);
 export default function ResearchPlatform() {
   const [currentView, setCurrentView] = React.useState('graph');
   const [selectedNode, setSelectedNode] = React.useState(null);
+  const [relatedNodeId, setRelatedNodeId] = React.useState(null);
+  const viewRef = React.useRef(null);
+  const labeledGraph = React.useMemo(() => ({
+    ...researchGraphData,
+    nodes: researchGraphData.nodes.map(node => {
+      const original = rawLinks.find(link => (link.link || link.url) === node.data.url);
+      return { ...node, data: { ...node.data, id: node.id,
+        displayTitle: getDisplayTitle(original || node.data) } };
+    }),
+  }), []);
+  const displayedGraph = React.useMemo(() => relatedNodeId
+    ? getRelatedGraph(labeledGraph, relatedNodeId) : labeledGraph, [labeledGraph, relatedNodeId]);
+
+  const exploreRelated = (link) => {
+    const node = labeledGraph.nodes.find(node => node.data.url === link.url);
+    if (!node) return;
+    setRelatedNodeId(node.id);
+    setSelectedNode(null);
+    setCurrentView('graph');
+    viewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Force dark mode on mount
   React.useEffect(() => {
@@ -91,6 +114,7 @@ export default function ResearchPlatform() {
   const handleViewChange = (view) => {
     setCurrentView(view);
     setSelectedNode(null);
+    setRelatedNodeId(null);
   };
 
   const handleNodeClick = (link) => {
@@ -173,6 +197,7 @@ export default function ResearchPlatform() {
         {/* View Content */}
         <AnimatePresence mode="wait">
           <motion.div
+            ref={viewRef}
             key={currentView}
             className={styles.viewContent}
             variants={pageVariants}
@@ -183,15 +208,22 @@ export default function ResearchPlatform() {
           >
             {currentView === 'graph' && (
               <>
+                {relatedNodeId && <div className={styles.relatedHeader}>
+                  <div><strong>Related to {labeledGraph.nodes.find(node => node.id === relatedNodeId)?.data.displayTitle}</strong>
+                    <p>{displayedGraph.nodes.length - 1} connected links{displayedGraph.nodes.length === 1 ? ' — no connections found yet' : ''}</p></div>
+                  <button onClick={() => { setRelatedNodeId(null); setSelectedNode(null); }}>Show full graph</button>
+                </div>}
                 <GraphView
-                  graphData={researchGraphData}
+                  key={relatedNodeId || 'full'}
+                  initialFocusedNodeId={relatedNodeId}
+                  graphData={displayedGraph}
                   onNodeClick={handleNodeClick}
                 />
                 <TimeStrip
-                  graphData={researchGraphData}
+                  graphData={displayedGraph}
                   selectedNodeId={selectedNode?.id}
                   onNodeSelect={(id) => {
-                    const node = researchGraphData.nodes.find(n => n.id === id);
+                    const node = displayedGraph.nodes.find(n => n.id === id);
                     if (node) handleNodeClick(node.data);
                   }}
                 />
@@ -199,7 +231,7 @@ export default function ResearchPlatform() {
             )}
 
             {currentView === 'timeline' && (
-              <Timeline links={categorizedLinks} />
+              <Timeline links={categorizedLinks} onExploreRelated={exploreRelated} />
             )}
 
             {currentView === 'clusters' && (
@@ -238,7 +270,7 @@ export default function ResearchPlatform() {
                   rel="noopener noreferrer"
                   className={styles.detailLink}
                 >
-                  {selectedNode.title}
+                  {selectedNode.displayTitle || getDisplayTitle(selectedNode)}
                 </a>
                 <p className={styles.detailDescription}>
                   {selectedNode.description}

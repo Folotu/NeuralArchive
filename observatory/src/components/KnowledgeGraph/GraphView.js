@@ -12,10 +12,10 @@ import styles from './GraphView.module.css';
 
 const nodeTypes = { researchNode: ResearchNode };
 
-export default function GraphView({ graphData, onNodeClick }) {
-  const [minStrength, setMinStrength] = useState(0.45);
+export default function GraphView({ graphData, onNodeClick, initialFocusedNodeId = null }) {
+  const [minStrength, setMinStrength] = useState(initialFocusedNodeId ? 0 : 0.45);
   const [showBridges, setShowBridges] = useState(false);
-  const [focusedNodeId, setFocusedNodeId] = useState(null);
+  const [focusedNodeId, setFocusedNodeId] = useState(initialFocusedNodeId);
   const [hoveredNodeId, setHoveredNodeId] = useState(null);
   const [filterType, setFilterType] = useState('all');
   const [filterArea, setFilterArea] = useState('all');
@@ -137,7 +137,8 @@ export default function GraphView({ graphData, onNodeClick }) {
   const handlePaneClick = useCallback(() => {
     setFocusedNodeId(null);
     setHoveredNodeId(null);
-  }, []);
+    if (onNodeClick) onNodeClick(null);
+  }, [onNodeClick]);
 
   const handleNodeMouseEnter = useCallback((event, node) => {
     if (!focusedNodeId) {
@@ -170,6 +171,7 @@ export default function GraphView({ graphData, onNodeClick }) {
           onNodeMouseEnter={handleNodeMouseEnter}
           onNodeMouseLeave={handleNodeMouseLeave}
           fitView
+          fitViewOptions={{ padding: 0.3 }}
           minZoom={0.1}
           maxZoom={2}
           attributionPosition="bottom-left"
@@ -184,7 +186,8 @@ export default function GraphView({ graphData, onNodeClick }) {
         </ReactFlow>
 
         {/* Controls panel */}
-        <div className={styles.controlsPanel}>
+        <details className={styles.controlsPanel}>
+          <summary>Graph filters</summary>
           <div className={styles.controlGroup}>
             <label className={styles.controlLabel}>Type</label>
             <select
@@ -219,7 +222,7 @@ export default function GraphView({ graphData, onNodeClick }) {
             </label>
             <input
               type="range"
-              min="0.35"
+              min="0"
               max="0.80"
               step="0.05"
               value={minStrength}
@@ -244,7 +247,7 @@ export default function GraphView({ graphData, onNodeClick }) {
             <span>{edgeCount} edges</span>
             {hasFilter && <span>{filteredNodeIds.size} visible</span>}
           </div>
-        </div>
+        </details>
 
         {/* Legend */}
         <div className={styles.legend}>

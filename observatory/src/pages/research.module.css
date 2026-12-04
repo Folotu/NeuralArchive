@@ -273,3 +273,7 @@
     width: 100%;
   }
 }
+
+.relatedHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px; margin-bottom: 12px; background: #192434; border: 1px solid #365c89; border-radius: 12px; }
+.relatedHeader p { margin: 6px 0 0; color: #acb9cd; font-size: .85rem; }
+.relatedHeader button { background: #25364e; color: #cbe2ff; border: 1px solid #4b6487; padding: 10px 14px; border-radius: 8px; cursor: pointer; }

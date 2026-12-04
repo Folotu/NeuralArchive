@@ -149,3 +149,13 @@
   color: #4d9fff;
   z-index: 10;
 }
+
+.controlsPanel summary { color: #d6d8df; font-size: .85rem; cursor: pointer; }
+.controlsPanel[open] summary { margin-bottom: 12px; }
+@media (max-width: 768px) {
+  .graphWrapper { height: 560px; }
+  .controlsPanel { min-width: 0; max-width: 210px; padding: 10px 12px; }
+  .focusHint { top: auto; bottom: 12px; right: 12px; left: 12px; text-align: center; }
+  .legend { display: none; }
+  .graphWrapper :global(.react-flow__minimap) { display: none; }
+}

@@ -305,3 +305,13 @@
     height: 120px;
   }
 }
+
+.card-timeline { flex-direction: column; }
+.exploreButton { align-self: flex-start; margin: 0 var(--space-md) 12px; border: 1px solid #3769a2; background: #162a44; color: #b9d9ff; border-radius: 8px; padding: 10px 14px; cursor: pointer; font: inherit; font-size: .85rem; }
+.details { padding: 0 var(--space-md) 12px; color: #a9abb7; font-size: .85rem; overflow-wrap: anywhere; }
+.details summary { cursor: pointer; padding: 8px 0; }
+.description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 8px; }
+  .title { overflow-wrap: anywhere; }
+}
