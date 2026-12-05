@@ -8136,11 +8136,41 @@
       },
       "significance": "exploratory",
       "confidence": 0.7
+    },
+    {
+      "link": "https://github.com/amazon-far/dreamfar",
+      "title": "GitHub - amazon-far/dreamfar: DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation",
+      "description": "GitHub - amazon-far/dreamfar: DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation",
+      "content": "GitHub - amazon-far/dreamfar: DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation",
+      "timestamp": "2026-12-05T04:00:33.950Z",
+      "author": {
+        "name": "auto-enrich",
+        "handle": "@auto-enrich",
+        "avatar": "https://via.placeholder.com/50",
+        "affiliation": ""
+      },
+      "facets": {
+        "resourceType": "repository",
+        "resourceSubtype": [
+          "model-repo"
+        ],
+        "researchAreas": [
+          "manipulation"
+        ],
+        "topics": [
+          "dexterous-manipulation",
+          "teleoperation",
+          "llm"
+        ],
+        "sourcePlatform": "github"
+      },
+      "significance": "medium",
+      "confidence": 0.88
     }
   ],
   "facetIndex": {
     "resourceType": {
-      "repository": 86,
+      "repository": 87,
       "article": 81,
       "company": 33,
       "paper": 30,
@@ -8154,7 +8184,7 @@
       "demo": 2
     },
     "researchAreas": {
-      "manipulation": 76,
+      "manipulation": 77,
       "generative-ai": 73,
       "embodied-ai": 50,
       "robot-learning": 44,
@@ -8171,9 +8201,9 @@
       "world-models": 2
     },
     "topics": {
-      "llm": 103,
+      "llm": 104,
       "foundation-models": 75,
-      "dexterous-manipulation": 53,
+      "dexterous-manipulation": 54,
       "humanoids": 42,
       "reinforcement-learning": 31,
       "transformer": 29,
@@ -8181,8 +8211,8 @@
       "legged-locomotion": 23,
       "imitation-learning": 19,
       "impedance-control": 18,
+      "teleoperation": 17,
       "computer-vision": 16,
-      "teleoperation": 16,
       "grasping": 16,
       "sim-to-real": 15,
       "quadrupeds": 14,
@@ -8217,7 +8247,7 @@
     },
     "sourcePlatform": {
       "other": 103,
-      "github": 86,
+      "github": 87,
       "personal-blog": 36,
       "x-twitter": 21,
       "company-site": 18,

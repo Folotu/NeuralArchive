@@ -5703,5 +5703,46 @@
         "quality": "basic"
       }
     }
+  },
+  {
+    "content": "GitHub - amazon-far/dreamfar: DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation",
+    "links": [
+      "https://github.com/amazon-far/dreamfar"
+    ],
+    "timestamp": "2026-12-05T04:00:33.950Z",
+    "author": "auto-enrich",
+    "enriched": {
+      "url": "https://github.com/amazon-far/dreamfar",
+      "title": "GitHub - amazon-far/dreamfar: DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation",
+      "description": "DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation - amazon-far/dreamfar",
+      "author": "",
+      "about": {
+        "summary": "DreamFAR: a real-time, long-horizon action-conditioned world model for bimanual robot manipulation - amazon-far/dreamfar",
+        "key_concepts": [
+          "manipulation",
+          "end-effector",
+          "teleoperation",
+          "llm"
+        ],
+        "research_areas": [
+          "manipulation"
+        ],
+        "technical_approaches": [
+          "robotics",
+          "ai-ml"
+        ],
+        "significance": "medium",
+        "github": {
+          "stars": 0,
+          "forks": 0,
+          "language": ""
+        }
+      },
+      "metadata": {
+        "enriched_at": "2026-12-05T04:00:33.950Z",
+        "enrichment_version": "1.0",
+        "quality": "high"
+      }
+    }
   }
 ]
